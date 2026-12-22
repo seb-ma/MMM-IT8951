@@ -67,16 +67,10 @@ git clone https://github.com/seb-ma/MMM-IT8951
 cd MMM-IT8951
 ```
 
-If nodejs version is compliant:
+Then install the dependencies. A full install is required: the `postinstall` script compiles `rpio` with `electron-rebuild`, which is a development dependency.
 
-```
-npm install --no-audit --no-fund --no-update-notifier --only=prod --omit=dev
-```
-
-Else, a full install + rebuild dependency may be needed:
-
-```
-npm install --no-audit --no-fund --no-update-notifier; npm rebuild rpio --update-binary
+```sh
+npm install --no-audit --no-fund --no-update-notifier
 ```
 
 ### OS configuration related
