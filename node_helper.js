@@ -10,7 +10,7 @@
 
 const NodeHelper = require("node_helper");
 const Log = require("logger");
-const Puppeteer = require("puppeteer");
+const Puppeteer = require("puppeteer-core");
 const IT8951 = require("node-it8951");
 const Sharp = require("sharp");
 
@@ -58,7 +58,7 @@ module.exports = NodeHelper.create({
 			if (isCurrentUserRoot) {
 				puppeteerArgs.push("--no-sandbox");
 			}
-			// Use OS browser instead of built-in puppeteer (remove executablePath to use it)
+			// puppeteer-core ships no browser: use the one installed by the OS
 			this.browser = await Puppeteer.launch({ executablePath: "/usr/bin/chromium-browser", args: puppeteerArgs });
 			this.page = await this.browser.newPage();
 			const url = this.url;
