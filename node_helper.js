@@ -13,6 +13,10 @@ const Log = require("logger");
 const Puppeteer = require("puppeteer-core");
 const IT8951 = require("node-it8951");
 const Sharp = require("sharp");
+const fs = require("fs");
+
+// Possible paths of the OS browser (the name depends on the distribution)
+const CHROMIUM_PATHS = ["/usr/bin/chromium-browser", "/usr/bin/chromium"];
 
 module.exports = NodeHelper.create({
 
@@ -59,7 +63,8 @@ module.exports = NodeHelper.create({
 				puppeteerArgs.push("--no-sandbox");
 			}
 			// puppeteer-core ships no browser: use the one installed by the OS
-			this.browser = await Puppeteer.launch({ executablePath: "/usr/bin/chromium-browser", args: puppeteerArgs });
+			const executablePath = CHROMIUM_PATHS.find(path => fs.existsSync(path));
+			this.browser = await Puppeteer.launch({ executablePath, args: puppeteerArgs });
 			this.page = await this.browser.newPage();
 			const url = this.url;
 			await this.page.goto(url, { waitUntil: "load" });

@@ -59,7 +59,7 @@ When a refresh is done on an area that contains only these 4 colors, the refresh
 ### Requirements
 
 - Node.js 22.22.2+ (22.x), 24.15+ (24.x) or 26 and later.
-- Chromium installed by the OS at `/usr/bin/chromium-browser`: the module uses `puppeteer-core`, which does not download a browser.
+- Chromium installed by the OS at `/usr/bin/chromium-browser` or `/usr/bin/chromium`: the module uses `puppeteer-core`, which does not download a browser.
 
 ```sh
 cd ~/MagicMirror/modules # Change path to modules directory of your actual MagiMirror² installation
